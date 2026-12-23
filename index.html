@@ -6,7 +6,7 @@
 <title>Agenda Barbería</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Barbería">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -100,19 +100,19 @@ h3{font-size:13px;font-weight:600;color:var(--mute);margin:28px 0 8px}
 .btn:active{transform:scale(.98)}.btn.ghost{background:var(--soft);color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
 /* barra flotante */
-.nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px - var(--gap,0px));transform:translateX(-50%);width:min(calc(100vw - 40px),340px);height:62px;border-radius:999px;background:var(--bar);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:8}
+.nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(calc(100vw - 40px),340px);height:62px;border-radius:999px;background:var(--bar);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:8}
 .nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:var(--pill);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 .nav button{position:relative;z-index:1;display:grid;place-items:center;border-radius:999px}
 .nav svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .nav button:active svg{transform:scale(.82)}
 .nav .plus svg{width:26px;height:26px}
 /* hoja */
-.sheet{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:20;pointer-events:none}
+.sheet{position:fixed;inset:0;z-index:20;pointer-events:none}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
-.sheet form{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .42s var(--ease)}
+.sheet form{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:calc(100% - env(safe-area-inset-top) - 12px);background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .42s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 .sheet.open{pointer-events:auto}.sheet.open .bd{opacity:1}.sheet.open form{transform:none}
-.grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
-.sheet h2{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.grab{width:38px;height:5px;border-radius:3px;background:light-dark(#d1d1d6,#3a3a3c);margin:0 auto 10px}
+.sheet h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.03em}
 label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:14px 0 6px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
@@ -192,7 +192,38 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.4}
 .seg4 .ind{width:calc((100% - 6px)/4)}
 .pref{margin-top:8px;font-size:13px;color:var(--mute)}.pref b{color:var(--ink);font-weight:600}
 .warnbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#fdecec,#2a1214);color:var(--warn);font-size:13px;font-weight:500}
-.sheet form{display:none;visibility:hidden;transition:transform .42s var(--ease),visibility 0s linear .42s}.sheet form.on{display:block}.sheet.open form{visibility:visible;transition:transform .42s var(--ease)}
+.sheet form{display:none;flex-direction:column;overflow:hidden;visibility:hidden;transition:transform .42s var(--ease),visibility 0s linear .42s}.sheet form.on{display:flex}.sheet.open form{visibility:visible;transition:transform .42s var(--ease)}
+.sheet form.drag{transition:none}
+.shead{flex:none;padding:8px 20px 10px;touch-action:none;cursor:grab}
+.shrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.xbtn{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--mute);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.sbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 20px 18px}
+.sfoot{flex:none;padding:10px 20px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);background:var(--bg)}
+.sfoot .err{min-height:0;margin:0 0 8px;text-align:center}.sfoot .err:empty{display:none}
+.sfoot .hint{margin:8px 0 0}
+label.l0{margin-top:4px}
+.sbody .del{display:block;margin:14px auto 0}
+.sugs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -20px 0;padding:0 20px}.sugs::-webkit-scrollbar{display:none}
+.sugs:empty{display:none}
+.sugs button{flex:none;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
+.sugs i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
+.lrow{display:flex;justify-content:space-between;align-items:baseline}.lrow span{font-size:12px;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hgrid button{padding:10px 0;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,color .2s,transform .15s}
+.hgrid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hgrid p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute);padding:6px 0}
+.otra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mute)}
+.otra .in{width:auto;min-width:0;flex:0 0 140px;padding:8px 12px;min-height:40px;text-align:center}
+.mas{margin-top:16px;border-radius:14px;background:var(--soft);padding:0 14px}
+.mas summary{list-style:none;cursor:pointer;padding:13px 0;font-size:15px;font-weight:600;display:flex;flex-direction:column}
+.mas summary::-webkit-details-marker{display:none}
+.mas summary span{font-size:12px;font-weight:400;color:var(--mute)}
+.mas[open]{padding-bottom:14px}.mas .in{background:var(--bg)}.mas label:first-child{margin-top:0}
+input[type=date].in,input[type=time].in{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left;line-height:22px}
+.otra input[type=time].in{width:140px;text-align:center}
+input::-webkit-date-and-time-value{text-align:inherit;margin:0}
+.chips button:active,.hgrid button:active,.sugs button:active,.filters button:active,.chipbtn:active,.dbtn:active,.libre:active,.xbtn:active,.round:active,.wtpl button:active{transform:scale(.94)}
+.chips button,.chipbtn,.dbtn,.xbtn,.round,.wtpl button,.filters button,.sugs button{transition:background .2s,color .2s,transform .15s}
 .card .in,.card .btn.ghost{background:var(--bg)}
 [hidden]{display:none!important}
 /* animación de entrada */
@@ -239,82 +270,88 @@ body.ready .nav{animation:navIn .7s cubic-bezier(.3,1.3,.5,1) .12s both}
   <div class="bd" data-close="1"></div>
 
   <form id="form" data-sheet="corte" role="dialog" aria-modal="true" aria-labelledby="ftitle" novalidate>
-    <div class="grab"></div>
-    <h2 id="ftitle">Nuevo corte</h2>
-    <label for="f-cliente">Cliente</label>
-    <input class="in" id="f-cliente" list="clist" autocomplete="off" placeholder="Nombre">
-    <datalist id="clist"></datalist>
-    <div class="pref" id="fpref" hidden></div>
-    <button type="button" class="fhint" id="fhint" hidden>Le toca el premio · Usarlo ahora</button>
-    <label>Servicio</label>
-    <div class="chips" id="chips"></div>
-    <div class="fgift" id="fgift" hidden><span id="fgiftt">Premio de fidelidad</span><button type="button" id="fgoff">Quitar</button></div>
-    <div class="two">
-      <div><label for="f-valor">Valor</label><input class="in money" id="f-valor" inputmode="numeric" placeholder="$0"></div>
-      <div><label for="f-propina">Propina</label><input class="in money" id="f-propina" inputmode="numeric" placeholder="$0"></div>
+    <div class="shead"><div class="grab"></div><div class="shrow"><h2 id="ftitle">Nueva cita</h2><button type="button" class="xbtn" data-close="1" aria-label="Cerrar">×</button></div></div>
+    <div class="sbody">
+      <label for="f-cliente" class="l0">Cliente</label>
+      <input class="in" id="f-cliente" autocomplete="off" autocapitalize="words" placeholder="Escribe o elige un cliente">
+      <div class="sugs" id="csugs"></div>
+      <div class="pref" id="fpref" hidden></div>
+      <button type="button" class="fhint" id="fhint" hidden>Le toca el premio · Usarlo ahora</button>
+      <label>Servicio</label>
+      <div class="chips" id="chips"></div>
+      <div class="fgift" id="fgift" hidden><span id="fgiftt">Premio de fidelidad</span><button type="button" id="fgoff">Quitar</button></div>
+      <label>Día</label>
+      <div class="chips" id="fdays"></div>
+      <div class="lrow"><label>Hora</label><span id="fhlbl"></span></div>
+      <div class="hgrid" id="fhoras"></div>
+      <div class="otra"><span>Otra hora</span><input class="in" id="f-hora" type="time" step="300"></div>
+      <div class="two">
+        <div><label for="f-valor">Valor</label><input class="in money" id="f-valor" inputmode="numeric" placeholder="$0"></div>
+        <div><label for="f-propina">Propina</label><input class="in money" id="f-propina" inputmode="numeric" placeholder="$0"></div>
+      </div>
+      <label>Pago</label>
+      <input type="hidden" id="f-pago" value="Efectivo">
+      <div class="chips" id="fpagos"></div>
+      <label>Estado</label>
+      <div class="seg seg4" id="f-estado"><span class="ind"></span><button type="button" data-estado="agendado">Agendado</button><button type="button" data-estado="hecho">Realizado</button><button type="button" data-estado="novino">No vino</button><button type="button" data-estado="cancelado">Cancelado</button></div>
+      <details class="mas" id="fmas"><summary>Más opciones<span>Duración, teléfono, nota, fecha exacta</span></summary>
+        <div class="two">
+          <div><label for="f-dur">Duración</label><select class="in" id="f-dur"></select></div>
+          <div><label for="f-fecha">Fecha exacta</label><input class="in" id="f-fecha" type="date"></div>
+        </div>
+        <div class="two">
+          <div><label for="f-tel">Teléfono</label><input class="in" id="f-tel" inputmode="tel" placeholder="9 1234 5678"></div>
+          <div><label for="f-nota">Nota</label><input class="in" id="f-nota" placeholder="Opcional"></div>
+        </div>
+      </details>
+      <div id="fnextw"><label>Agendar la próxima cita</label>
+        <input type="hidden" id="f-next" value="0">
+        <div class="chips" id="fnexts"></div></div>
+      <div class="warnbox" id="fwarn" hidden></div>
+      <button type="button" class="flink" id="fwa" hidden></button>
+      <button type="button" class="del" id="fdel" hidden>Eliminar cita</button>
     </div>
-    <div class="two">
-      <div><label for="f-fecha">Fecha</label><input class="in" id="f-fecha" type="date"></div>
-      <div><label for="f-hora">Hora</label><input class="in" id="f-hora" type="time" step="300"></div>
-    </div>
-    <div class="two">
-      <div><label for="f-dur">Duración</label><select class="in" id="f-dur"></select></div>
-      <div><label for="f-pago">Pago</label><select class="in" id="f-pago"><option>Efectivo</option><option>Transferencia</option><option>Débito</option><option>Crédito</option></select></div>
-    </div>
-    <label>Estado</label>
-    <div class="seg seg4" id="f-estado"><span class="ind"></span><button type="button" data-estado="agendado">Agendado</button><button type="button" data-estado="hecho">Realizado</button><button type="button" data-estado="novino">No vino</button><button type="button" data-estado="cancelado">Cancelado</button></div>
-    <div class="two">
-      <div><label for="f-tel">Teléfono</label><input class="in" id="f-tel" inputmode="tel" placeholder="9 1234 5678"></div>
-      <div><label for="f-nota">Nota</label><input class="in" id="f-nota" placeholder="Opcional"></div>
-    </div>
-    <div id="fnextw"><label for="f-next">Agendar la próxima cita</label>
-    <select class="in" id="f-next"><option value="0">No, por ahora</option><option value="7">En 1 semana</option><option value="14">En 2 semanas</option><option value="21">En 3 semanas</option><option value="28">En 4 semanas</option><option value="35">En 5 semanas</option><option value="42">En 6 semanas</option></select></div>
-    <div class="warnbox" id="fwarn" hidden></div>
-    <div class="err" id="ferr"></div>
-    <button type="button" class="flink" id="fwa" hidden></button>
-    <div class="acts"><button type="submit" class="btn">Guardar</button><button type="button" class="del" id="fdel" hidden>Eliminar corte</button></div>
+    <div class="sfoot"><div class="err" id="ferr"></div><button type="submit" class="btn" id="fsave">Guardar</button></div>
   </form>
 
   <form id="cform" data-sheet="cliente" role="dialog" aria-modal="true" aria-labelledby="ctitle" novalidate>
-    <div class="grab"></div>
-    <h2 id="ctitle">Nuevo cliente</h2>
-    <label for="c-nombre">Nombre</label><input class="in" id="c-nombre" autocomplete="off" placeholder="Nombre y apellido">
-    <div class="two">
-      <div><label for="c-tel">Teléfono</label><input class="in" id="c-tel" inputmode="tel" placeholder="9 1234 5678"></div>
-      <div><label for="c-cumple">Cumpleaños</label><input class="in" id="c-cumple" type="date"></div>
+    <div class="shead"><div class="grab"></div><div class="shrow"><h2 id="ctitle">Nuevo cliente</h2><button type="button" class="xbtn" data-close="1" aria-label="Cerrar">×</button></div></div>
+    <div class="sbody">
+      <label for="c-nombre" class="l0">Nombre</label><input class="in" id="c-nombre" autocomplete="off" autocapitalize="words" placeholder="Nombre y apellido">
+      <label for="c-tel">Teléfono</label><input class="in" id="c-tel" inputmode="tel" placeholder="9 1234 5678">
+      <label for="c-cumple">Cumpleaños</label><input class="in" id="c-cumple" type="date">
+      <label for="c-pref">Corte que prefiere</label><input class="in" id="c-pref" placeholder="Ej: degradado bajo, n.º 2 a los lados">
+      <label for="c-nota">Notas</label><textarea class="in" id="c-nota" rows="3" placeholder="Ej: piel sensible, le gusta conversar de fútbol"></textarea>
+      <button type="button" class="del" id="cdel" hidden>Eliminar ficha</button>
     </div>
-    <label for="c-pref">Corte que prefiere</label><input class="in" id="c-pref" placeholder="Ej: degradado bajo, n.º 2 a los lados">
-    <label for="c-nota">Notas</label><textarea class="in" id="c-nota" rows="3" placeholder="Ej: piel sensible, le gusta conversar de fútbol"></textarea>
-    <div class="err" id="cerr"></div>
-    <div class="acts"><button type="submit" class="btn">Guardar cliente</button><button type="button" class="del" id="cdel" hidden>Eliminar ficha</button></div>
+    <div class="sfoot"><div class="err" id="cerr"></div><button type="submit" class="btn">Guardar cliente</button></div>
   </form>
 
   <form id="gform" data-sheet="gasto" role="dialog" aria-modal="true" aria-labelledby="gtitle" novalidate>
-    <div class="grab"></div>
-    <h2 id="gtitle">Nuevo gasto</h2>
-    <label>Tipo</label>
-    <div class="chips" id="gchips"></div>
-    <div class="two">
-      <div><label for="g-monto">Monto</label><input class="in money" id="g-monto" inputmode="numeric" placeholder="$0"></div>
-      <div><label for="g-fecha">Fecha</label><input class="in" id="g-fecha" type="date"></div>
+    <div class="shead"><div class="grab"></div><div class="shrow"><h2 id="gtitle">Nuevo gasto</h2><button type="button" class="xbtn" data-close="1" aria-label="Cerrar">×</button></div></div>
+    <div class="sbody">
+      <label class="l0">Tipo</label>
+      <div class="chips" id="gchips"></div>
+      <label for="g-monto">Monto</label><input class="in money" id="g-monto" inputmode="numeric" placeholder="$0">
+      <label for="g-fecha">Fecha</label><input class="in" id="g-fecha" type="date">
+      <label for="g-desc">Detalle</label><input class="in" id="g-desc" placeholder="Opcional">
+      <button type="button" class="del" id="gdel" hidden>Eliminar gasto</button>
     </div>
-    <label for="g-desc">Detalle</label><input class="in" id="g-desc" placeholder="Opcional">
-    <div class="err" id="gerr"></div>
-    <div class="acts"><button type="submit" class="btn">Guardar gasto</button><button type="button" class="del" id="gdel" hidden>Eliminar gasto</button></div>
+    <div class="sfoot"><div class="err" id="gerr"></div><button type="submit" class="btn">Guardar gasto</button></div>
   </form>
 
   <form id="wform" data-sheet="wa" role="dialog" aria-modal="true" aria-labelledby="wtitle" novalidate>
-    <div class="grab"></div>
-    <h2 id="wtitle">WhatsApp</h2>
-    <label for="w-tel">Número</label>
-    <input class="in" id="w-tel" inputmode="tel" placeholder="9 1234 5678">
-    <label>¿Qué quieres decirle?</label>
-    <div class="wtpl" id="wtpl"></div>
-    <label for="w-msg">Mensaje (puedes editarlo)</label>
-    <div class="bubble"><textarea class="in" id="w-msg" rows="5"></textarea></div>
-    <div style="margin-top:18px"><a class="wabig" id="wgo" href="#" target="_blank" rel="noopener"></a></div>
-    <p class="hint" id="whint"></p>
-    <button type="button" class="btn ghost" id="wcopy" style="margin-top:10px">Copiar mensaje</button>
+    <div class="shead"><div class="grab"></div><div class="shrow"><h2 id="wtitle">WhatsApp</h2><button type="button" class="xbtn" data-close="1" aria-label="Cerrar">×</button></div></div>
+    <div class="sbody">
+      <label for="w-tel" class="l0">Número</label>
+      <input class="in" id="w-tel" inputmode="tel" placeholder="9 1234 5678">
+      <label>¿Qué quieres decirle?</label>
+      <div class="wtpl" id="wtpl"></div>
+      <label for="w-msg">Mensaje (puedes editarlo)</label>
+      <div class="bubble"><textarea class="in" id="w-msg" rows="5"></textarea></div>
+      <button type="button" class="btn ghost" id="wcopy" style="margin-top:12px">Copiar mensaje</button>
+    </div>
+    <div class="sfoot"><a class="wabig" id="wgo" href="#" target="_blank" rel="noopener"></a><p class="hint" id="whint"></p></div>
   </form>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -567,17 +604,36 @@ function go(tab){if(tab===S.tab)return;S.tab=tab;S.anim=true;window.scrollTo({to
 
 /* ---------- hojas ---------- */
 let curSheet=null;
-function openSheet(name){document.querySelectorAll("#sheet form").forEach(f=>f.classList.toggle("on",f.dataset.sheet===name));curSheet=name;const sh=$("#sheet");sh.setAttribute("aria-hidden","false");sh.querySelector(`[data-sheet="${name}"]`).scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add("open")))}
+function openSheet(name){document.querySelectorAll("#sheet form").forEach(f=>f.classList.toggle("on",f.dataset.sheet===name));curSheet=name;const sh=$("#sheet");sh.setAttribute("aria-hidden","false");const fm=sh.querySelector(`[data-sheet="${name}"]`);fm.style.transform="";fm.querySelector(".sbody").scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add("open")))}
 function closeSheet(){const sh=$("#sheet");sh.classList.remove("open");sh.setAttribute("aria-hidden","true");S.edit=S.cedit=S.gedit=null;curSheet=null}
 
 function chips(){const list=S.cfg.serv.concat(S.cfg.serv.some(x=>x[0]===S.serv)||!S.serv?[]:[[S.serv,0,30]]);
   $("#chips").innerHTML=list.map(([n,p])=>`<button type="button" data-serv="${esc(n)}" aria-pressed="${S.serv===n}">${esc(n)}${p?" · "+clp(p):""}</button>`).join("")}
 function setEstado(e){S.estado=e;const s=$("#f-estado");s.querySelector(".ind").style.transform=`translateX(${ESTI.indexOf(e)*100}%)`;s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.estado===e))}
 function durOpts(sel){const o=[15,20,30,40,45,60,75,90,105,120,150,180];if(!o.includes(sel))o.push(sel);o.sort((a,b)=>a-b);$("#f-dur").innerHTML=o.map(x=>`<option value="${x}" ${x===sel?"selected":""}>${durTxt(x)}</option>`).join("")}
+const PAGOS=["Efectivo","Transferencia","Débito","Crédito"];
+function paintPagos(){const v=$("#f-pago").value;$("#fpagos").innerHTML=PAGOS.map(x=>`<button type="button" data-fpago="${x}" aria-pressed="${x===v}">${x}</button>`).join("")}
+function paintNext(){const v=$("#f-next").value;$("#fnexts").innerHTML=[["0","No"],["14","2 sem"],["21","3 sem"],["28","4 sem"],["35","5 sem"],["42","6 sem"]].map(([d,l])=>`<button type="button" data-fnext="${d}" aria-pressed="${d===v}">${l}</button>`).join("")}
+function paintDays(){const f=$("#f-fecha").value,t=today(),ds=[];
+  if(f&&(f<t||f>add(t,13)))ds.push(f);
+  for(let i=0;i<14;i++)ds.push(add(t,i));
+  $("#fdays").innerHTML=ds.map(d=>{const D=parse(d),lb=d===t?"Hoy":d===add(t,1)?"Mañana":DIAS[D.getDay()]+" "+D.getDate();const off=!S.cfg.dias.includes(D.getDay());return `<button type="button" data-fday="${d}" aria-pressed="${d===f}" ${off?'style="opacity:.55"':""}>${lb}</button>`}).join("");
+  const on=$("#fdays").querySelector('[aria-pressed=true]');if(on){const c=$("#fdays");c.scrollLeft=Math.max(0,on.offsetLeft-c.clientWidth/2+on.offsetWidth/2)}}
+function paintHoras(){
+  const f=$("#f-fecha").value,h=$("#f-hora").value,dur=+$("#f-dur").value||30,id=S.edit&&S.edit.id;
+  const sl=f?freeSlots(f,S.cuts.filter(x=>x.fecha===f&&x.id!==id)):[];const ts=[];
+  for(const[a,b]of sl){let t=a;while(t+dur<=b&&ts.length<48){ts.push(fromMin(t));t=Math.floor(t/30)*30+30}}
+  if(h&&!ts.includes(h))ts.push(h);ts.sort();
+  $("#fhoras").innerHTML=ts.length?ts.map(x=>`<button type="button" data-fhora="${x}" aria-pressed="${x===h}">${x}</button>`).join(""):`<p>${f&&!S.cfg.dias.includes(parse(f).getDay())?"Este día no trabajas según tu horario.":f<today()?"Día pasado: elige la hora abajo.":"No quedan horas libres este día."}</p>`;
+  $("#fhlbl").textContent=sl.length?"Libres para "+durTxt(dur):"";
+}
+function paintSugs(){const q=key($("#f-cliente").value),all=clients();
+  const l=(q?all.filter(c=>c.k.includes(q)&&c.k!==q):all).slice(0,8);
+  $("#csugs").innerHTML=l.map(c=>`<button type="button" data-sug="${esc(c.name)}"><i>${esc((c.name.trim()[0]||"?").toUpperCase())}</i>${esc(c.name)}</button>`).join("")}
+function autoEstado(){if(S.edit||!(S.estado==="agendado"||S.estado==="hecho"))return;const f=$("#f-fecha").value,hm=toMin($("#f-hora").value),n=new Date(),nm=n.getHours()*60+n.getMinutes();setEstado(f>today()||(f===today()&&hm!=null&&hm>nm)?"agendado":"hecho")}
 function openForm(c,pre){
   pre=pre||{};S.edit=c||null;S.overlapOk=false;const t=today();
   $("#ftitle").textContent=c?"Editar cita":pre.premio?"Canjear premio":"Nueva cita";
-  $("#clist").innerHTML=clients().map(x=>`<option value="${esc(x.name)}"></option>`).join("");
   const cl=pre.cliente?clients().find(x=>x.k===key(pre.cliente)):null;
   $("#f-cliente").value=c?c.cliente:pre.cliente||"";
   $("#f-tel").value=c?c.tel||"":(cl&&cl.tel)||"";
@@ -593,7 +649,8 @@ function openForm(c,pre){
   const nowM=new Date().getHours()*60+new Date().getMinutes();
   setEstado(c?c.estado||"hecho":(fecha>t||(fecha===t&&(toMin(hora)??0)>nowM)?"agendado":"hecho"));
   $("#f-nota").value=c?c.nota||"":"";$("#ferr").textContent="";$("#fwarn").hidden=true;
-  $("#f-next").value="0";$("#fnextw").hidden=!!c;
+  $("#f-next").value="0";$("#fnextw").hidden=!!c;$("#fmas").open=false;
+  paintPagos();paintDays();paintHoras();paintNext();paintSugs();
   const fw=$("#fwa");fw.hidden=!c;fw.innerHTML=WAI+"Enviar WhatsApp a "+esc(String(c?c.cliente:"").split(" ")[0]);
   const del=$("#fdel");del.hidden=!c;del.textContent="Eliminar cita";del.dataset.armed="";
   setPremio(c?!!(c.premio||c.gratis):!!pre.premio);updHint();
@@ -694,9 +751,14 @@ document.addEventListener("click",async e=>{
   if(d.gtipo){S.gtipo=d.gtipo;document.querySelectorAll("[data-gtipo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gtipo===S.gtipo));return}
   if(d.serv){const prev=servOf(S.serv),nx=servOf(d.serv);
     const v=num($("#f-valor").value);
-    if(nx){if(S.premio&&nx[1])$("#f-valor").value=money(conDesc(nx[1]));else if(nx[1]&&(!v||(prev&&v===prev[1])))$("#f-valor").value=money(nx[1]);durOpts(nx[2]||30)}
+    if(nx){if(S.premio&&nx[1])$("#f-valor").value=money(conDesc(nx[1]));else if(nx[1]&&(!v||(prev&&v===prev[1])))$("#f-valor").value=money(nx[1]);durOpts(nx[2]||30);paintHoras()}
     S.serv=d.serv;chips();return}
   if(d.estado){setEstado(d.estado);return}
+  if(d.fpago){$("#f-pago").value=d.fpago;paintPagos();return}
+  if(d.fnext!==undefined){$("#f-next").value=d.fnext;paintNext();return}
+  if(d.fday){$("#f-fecha").value=d.fday;S.overlapOk=false;$("#fwarn").hidden=true;paintDays();paintHoras();autoEstado();return}
+  if(d.fhora){$("#f-hora").value=d.fhora;S.overlapOk=false;$("#fwarn").hidden=true;paintHoras();autoEstado();return}
+  if(d.sug!==undefined){$("#f-cliente").value=d.sug;updHint();paintSugs();$("#f-cliente").blur();return}
   if(d.dia){el.setAttribute("aria-pressed",el.getAttribute("aria-pressed")==="true"?"false":"true");return}
   if(d.toggle){e.stopPropagation();const c=S.cuts.find(x=>x.id===d.toggle);if(c){const n={...c,estado:c.estado==="hecho"?"agendado":"hecho"};el.closest(".cita").className="cita "+n.estado;put(n);toast(n.estado==="hecho"?"Realizado":"Vuelto a agendado")}return}
   if(d.sadd){readCfg();S.cfg.serv.push(["",0,30]);S.anim=true;render();const ins=document.querySelectorAll("[data-sn]");ins[ins.length-1].focus();return}
@@ -722,11 +784,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curSheet)closeSheet
 document.addEventListener("input",e=>{const t=e.target;
   if(t.id==="q"){S.q=t.value;render();return}
   if(t.classList&&t.classList.contains("money")){t.value=money(t.value);return}
-  if(t.id==="f-cliente")updHint();
+  if(t.id==="f-cliente"){updHint();paintSugs()}
   if(t.id==="w-tel"||t.id==="w-msg")updWa();
-  if(t.id==="f-hora"||t.id==="f-fecha"||t.id==="f-dur"){S.overlapOk=false;$("#fwarn").hidden=true;
-    if(!S.edit&&(S.estado==="agendado"||S.estado==="hecho")){const f=$("#f-fecha").value,hm=toMin($("#f-hora").value),n=new Date(),nm=n.getHours()*60+n.getMinutes();setEstado(f>today()||(f===today()&&hm!=null&&hm>nm)?"agendado":"hecho")}}});
-document.addEventListener("change",e=>{if(e.target.id==="f-dur"){S.overlapOk=false;$("#fwarn").hidden=true}});
+  if(t.id==="f-hora"||t.id==="f-fecha"||t.id==="f-dur"){S.overlapOk=false;$("#fwarn").hidden=true;if(t.id!=="f-hora")paintDays();paintHoras();autoEstado()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="f-dur"||t.id==="f-fecha"||t.id==="f-hora"){S.overlapOk=false;$("#fwarn").hidden=true;if(t.id==="f-fecha")paintDays();paintHoras();autoEstado()}});
 $("#fhint").addEventListener("click",()=>setPremio(true));
 $("#fgoff").addEventListener("click",()=>setPremio(false));
 function armDel(b,label,fn){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Toca otra vez para "+label;return}fn();closeSheet()}
@@ -740,7 +801,7 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();
   if(num(valor)===0&&valor===""&&!S.premio){$("#ferr").textContent="Falta el valor";return}
   if(!fecha){$("#ferr").textContent="Elige una fecha";return}
   const ov=(S.estado==="agendado"||S.estado==="hecho")&&overlap(fecha,hora,dur,S.edit&&S.edit.id);
-  if(ov&&!S.overlapOk){S.overlapOk=true;const w=$("#fwarn");w.hidden=false;w.textContent=`Se cruza con ${ov.cliente} a las ${ov.hora}. Toca Guardar otra vez si igual quieres agendarla.`;return}
+  if(ov&&!S.overlapOk){S.overlapOk=true;const w=$("#fwarn");w.hidden=false;w.textContent=`Se cruza con ${ov.cliente} a las ${ov.hora}. Toca Guardar otra vez si igual quieres agendarla.`;$("#ferr").textContent="Se cruza con otra cita · toca Guardar otra vez para confirmar";w.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   const base=S.edit||{};
   const c={...base,id:S.edit?S.edit.id:uid("c"),cliente,tel:$("#f-tel").value.trim(),servicio:S.serv,valor:num(valor),propina:num($("#f-propina").value),pago:$("#f-pago").value,fecha,hora,dur,estado:S.estado,premio:S.premio,nota:$("#f-nota").value.trim(),creado:base.creado||Date.now()};
   delete c.gratis;
@@ -767,9 +828,11 @@ $("#gform").addEventListener("submit",async e=>{e.preventDefault();
 
 /* ---------- inicio ---------- */
 loadLocal();render();status("Guardado en este dispositivo");
-/* corrige la barra en la app de inicio del iPhone */
-function fixGap(){let g=0;try{if(navigator.standalone&&window.innerWidth<window.innerHeight)g=Math.max(0,Math.min(80,screen.height-window.innerHeight))}catch(e){}document.documentElement.style.setProperty("--gap",g+"px")}
-fixGap();window.addEventListener("resize",fixGap);window.addEventListener("orientationchange",()=>setTimeout(fixGap,300));
+/* deslizar para cerrar */
+{let y0=null,dy=0,fm=null;
+  document.addEventListener("touchstart",e=>{const h=e.target.closest(".shead");if(!h||e.target.closest("button"))return;fm=h.closest("form");y0=e.touches[0].clientY;dy=0;fm.classList.add("drag")},{passive:true});
+  document.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);fm.style.transform=`translateY(${dy}px)`},{passive:true});
+  document.addEventListener("touchend",()=>{if(y0==null)return;fm.classList.remove("drag");fm.style.transform="";if(dy>110)closeSheet();y0=null})}
 /* entrada */
 {const it=$("#intro");if(S.cfg.negocio)$("#introName").textContent=S.cfg.negocio;
   const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;
