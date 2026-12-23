@@ -647,7 +647,9 @@ function openForm(c,pre){
   setEstado(c?c.estado||"hecho":(fecha>t||(fecha===t&&(toMin(hora)??0)>nowM)?"agendado":"hecho"));
   $("#f-nota").value=c?c.nota||"":"";$("#ferr").textContent="";$("#fwarn").hidden=true;
   $("#f-next").value="0";$("#fnextw").hidden=!!c;$("#fmas").open=false;
-  paintPagos();paintDays();paintHoras();paintNext();paintSugs();
+  paintPagos();paintDays();$("#f-hora").value=c||pre.hora?hora:"";paintHoras();
+  if(!c&&!pre.hora){const b=$("#fhoras button");$("#f-hora").value=b?b.dataset.fhora:hora;paintHoras();autoEstado()}
+  paintNext();paintSugs();
   const fw=$("#fwa");fw.hidden=!c;fw.innerHTML=WAI+"Enviar WhatsApp a "+esc(String(c?c.cliente:"").split(" ")[0]);
   const del=$("#fdel");del.hidden=!c;del.textContent="Eliminar cita";del.dataset.armed="";
   setPremio(c?!!(c.premio||c.gratis):!!pre.premio);updHint();
