@@ -289,9 +289,7 @@ body.ready .nav{animation:navIn .7s cubic-bezier(.3,1.3,.5,1) .12s both}
         <div><label for="f-valor">Valor</label><input class="in money" id="f-valor" inputmode="numeric" placeholder="$0"></div>
         <div><label for="f-propina">Propina</label><input class="in money" id="f-propina" inputmode="numeric" placeholder="$0"></div>
       </div>
-      <label>Pago</label>
-      <input type="hidden" id="f-pago" value="Efectivo">
-      <div class="chips" id="fpagos"></div>
+      <input type="hidden" id="f-pago" value="">
       <label>Estado</label>
       <div class="seg seg4" id="f-estado"><span class="ind"></span><button type="button" data-estado="agendado">Agendado</button><button type="button" data-estado="hecho">Realizado</button><button type="button" data-estado="novino">No vino</button><button type="button" data-estado="cancelado">Cancelado</button></div>
       <details class="mas" id="fmas"><summary>Más opciones<span>Duración, teléfono, nota, fecha exacta</span></summary>
@@ -543,7 +541,6 @@ function vCaja(){
   <div class="cols">${last.map(([d,v],i)=>`<i class="${v?"":"z"}" style="--i:${i};height:${Math.max(3,v/mx*100).toFixed(1)}%" title="${clp(v)}"></i>`).join("")}</div>
   <div class="cl">${last.map(([d])=>`<span>${DIAS[parse(d).getDay()][0]}</span>`).join("")}</div>
   <h3>Por servicio</h3>${bars(group("servicio"))}
-  <h3>Por forma de pago</h3>${bars(group("pago"))}
   <h3>Mejores clientes</h3>${top.map(([n,v],i)=>`<div class="rowl"><span>${i+1}. ${esc(n)}</span><span>${clp(v)}</span></div>`).join("")||`<p class="note">Sin datos todavía</p>`}
   <div class="hrow"><h3>Gastos ${lbl}</h3><button data-newgasto="1">+ Agregar</button></div>
   ${gs.map(g=>`<button class="rowl" data-gid="${esc(g.id)}"><span>${esc(g.cat||"Gasto")}<small>${corta(g.fecha)}${g.desc?" · "+esc(g.desc):""}</small></span><span>−${clp(g.monto)}</span></button>`).join("")||`<p class="note">Registra productos, arriendo o insumos para ver tu ganancia real.</p>`}
@@ -612,7 +609,7 @@ function chips(){const list=S.cfg.serv.concat(S.cfg.serv.some(x=>x[0]===S.serv)|
 function setEstado(e){S.estado=e;const s=$("#f-estado");s.querySelector(".ind").style.transform=`translateX(${ESTI.indexOf(e)*100}%)`;s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.estado===e))}
 function durOpts(sel){const o=[15,20,30,40,45,60,75,90,105,120,150,180];if(!o.includes(sel))o.push(sel);o.sort((a,b)=>a-b);$("#f-dur").innerHTML=o.map(x=>`<option value="${x}" ${x===sel?"selected":""}>${durTxt(x)}</option>`).join("")}
 const PAGOS=["Efectivo","Transferencia","Débito","Crédito"];
-function paintPagos(){const v=$("#f-pago").value;$("#fpagos").innerHTML=PAGOS.map(x=>`<button type="button" data-fpago="${x}" aria-pressed="${x===v}">${x}</button>`).join("")}
+function paintPagos(){}
 function paintNext(){const v=$("#f-next").value;$("#fnexts").innerHTML=[["0","No"],["14","2 sem"],["21","3 sem"],["28","4 sem"],["35","5 sem"],["42","6 sem"]].map(([d,l])=>`<button type="button" data-fnext="${d}" aria-pressed="${d===v}">${l}</button>`).join("")}
 function paintDays(){const f=$("#f-fecha").value,t=today(),ds=[];
   if(f&&(f<t||f>add(t,13)))ds.push(f);
@@ -622,7 +619,7 @@ function paintDays(){const f=$("#f-fecha").value,t=today(),ds=[];
 function paintHoras(){
   const f=$("#f-fecha").value,h=$("#f-hora").value,dur=+$("#f-dur").value||30,id=S.edit&&S.edit.id;
   const sl=f?freeSlots(f,S.cuts.filter(x=>x.fecha===f&&x.id!==id)):[];const ts=[];
-  for(const[a,b]of sl){let t=a;while(t+dur<=b&&ts.length<48){ts.push(fromMin(t));t=Math.floor(t/30)*30+30}}
+  for(const[a,b]of sl){let t=Math.ceil(a/60)*60,n=0;for(;t+dur<=b;t+=60){ts.push(fromMin(t));n++}if(!n&&a+dur<=b)ts.push(fromMin(a))}
   if(h&&!ts.includes(h))ts.push(h);ts.sort();
   $("#fhoras").innerHTML=ts.length?ts.map(x=>`<button type="button" data-fhora="${x}" aria-pressed="${x===h}">${x}</button>`).join(""):`<p>${f&&!S.cfg.dias.includes(parse(f).getDay())?"Este día no trabajas según tu horario.":f<today()?"Día pasado: elige la hora abajo.":"No quedan horas libres este día."}</p>`;
   $("#fhlbl").textContent=sl.length?"Libres para "+durTxt(dur):"";
@@ -640,7 +637,7 @@ function openForm(c,pre){
   const s0=S.cfg.serv[0]||["Corte",0,30];S.serv=c?c.servicio:s0[0];chips();
   $("#f-valor").value=c?money(c.valor):money(s0[1]||"");
   $("#f-propina").value=c&&+c.propina?money(c.propina):"";
-  $("#f-pago").value=c?c.pago||"Efectivo":"Efectivo";
+  $("#f-pago").value=c?c.pago||"":"";
   const fecha=c?c.fecha:pre.fecha||S.day;$("#f-fecha").value=fecha;
   let hora=c?c.hora||"":pre.hora||"";
   if(!c&&!hora){const sl=freeSlots(fecha,S.cuts.filter(x=>x.fecha===fecha));if(sl.length)hora=fromMin(sl[0][0]);else{const n=new Date();n.setMinutes(Math.ceil(n.getMinutes()/15)*15);hora=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}}
@@ -775,7 +772,7 @@ document.addEventListener("click",async e=>{
     S.anim=true;render();toast(docs.length+" registros restaurados");return}
   if(d.csv){const[a,b]=rango();const rows=S.cuts.filter(c=>c.fecha>=a&&c.fecha<=b).sort((x,y)=>(x.fecha+x.hora).localeCompare(y.fecha+y.hora));
     const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-    const txt=["Fecha;Hora;Cliente;Servicio;Valor;Propina;Pago;Estado"].concat(rows.map(c=>[c.fecha,c.hora,c.cliente,c.servicio,+c.valor||0,+c.propina||0,c.pago,EST[c.estado||"hecho"]].map(q).join(";"))).join("\n");
+    const txt=["Fecha;Hora;Cliente;Servicio;Valor;Propina;Estado"].concat(rows.map(c=>[c.fecha,c.hora,c.cliente,c.servicio,+c.valor||0,+c.propina||0,EST[c.estado||"hecho"]].map(q).join(";"))).join("\n");
     try{await navigator.clipboard.writeText(txt);toast(rows.length+" cortes copiados")}catch(err){toast("No se pudo copiar")}return}
   if(el.matches("article.cita")){const c=S.cuts.find(x=>x.id===d.id);if(c)openForm(c);return}
 });
