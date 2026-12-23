@@ -100,14 +100,14 @@ h3{font-size:13px;font-weight:600;color:var(--mute);margin:28px 0 8px}
 .btn:active{transform:scale(.98)}.btn.ghost{background:var(--soft);color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
 /* barra flotante */
-.nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(calc(100vw - 40px),340px);height:62px;border-radius:999px;background:var(--bar);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:8}
+.nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px - var(--gap,0px));transform:translateX(-50%);width:min(calc(100vw - 40px),340px);height:62px;border-radius:999px;background:var(--bar);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:8}
 .nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:var(--pill);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 .nav button{position:relative;z-index:1;display:grid;place-items:center;border-radius:999px}
 .nav svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .nav button:active svg{transform:scale(.82)}
 .nav .plus svg{width:26px;height:26px}
 /* hoja */
-.sheet{position:fixed;inset:0;z-index:20;pointer-events:none}
+.sheet{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:20;pointer-events:none}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
 .sheet form{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .42s var(--ease)}
 .sheet.open{pointer-events:auto}.sheet.open .bd{opacity:1}.sheet.open form{transform:none}
@@ -195,10 +195,31 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.4}
 .sheet form{display:none;visibility:hidden;transition:transform .42s var(--ease),visibility 0s linear .42s}.sheet form.on{display:block}.sheet.open form{visibility:visible;transition:transform .42s var(--ease)}
 .card .in,.card .btn.ghost{background:var(--bg)}
 [hidden]{display:none!important}
+/* animación de entrada */
+.intro{position:fixed;inset:-100px 0;z-index:50;background:var(--bg);display:grid;place-items:center;align-content:center;gap:18px;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.intro svg{width:92px;height:92px;overflow:visible}
+.intro svg *{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.intro .bl{transform-origin:47px 50px;animation:snipA .32s ease-in-out 2 alternate .15s both}
+.intro .br{transform-origin:47px 50px;animation:snipB .32s ease-in-out 2 alternate .15s both}
+@keyframes snipA{from{transform:rotate(-16deg)}to{transform:rotate(2deg)}}
+@keyframes snipB{from{transform:rotate(16deg)}to{transform:rotate(-2deg)}}
+.intro b{font-size:22px;font-weight:700;letter-spacing:-.03em;animation:fadeUp .5s var(--ease) .25s both}
+.intro small{font-size:13px;color:var(--mute);margin-top:-12px;animation:fadeUp .5s var(--ease) .4s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+body.boot .app,body.boot .nav{opacity:0}
+body.ready .app{animation:appIn .6s var(--ease) both}
+body.ready .nav{animation:navIn .7s cubic-bezier(.3,1.3,.5,1) .12s both}
+@keyframes appIn{from{opacity:0;transform:translateY(24px)}}
+@keyframes navIn{from{opacity:0;transform:translate(-50%,140%)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="boot">
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><g class="bl"><circle cx="24" cy="30" r="10"/><path d="M32 36 86 74"/></g><g class="br"><circle cx="24" cy="70" r="10"/><path d="M32 64 86 26"/></g></svg>
+  <b id="introName">Agenda Barbería</b><small>Tu agenda de cortes</small>
+</div>
 <div class="app">
   <div class="head"><div><small id="hsub">Agenda</small><h1 id="htitle">Hoy</h1></div><div class="sum"><b id="hoyTotal">$0</b><span id="hoySub">hoy</span></div></div>
   <main id="main"></main>
@@ -746,6 +767,14 @@ $("#gform").addEventListener("submit",async e=>{e.preventDefault();
 
 /* ---------- inicio ---------- */
 loadLocal();render();status("Guardado en este dispositivo");
+/* corrige la barra en la app de inicio del iPhone */
+function fixGap(){let g=0;try{if(navigator.standalone&&window.innerWidth<window.innerHeight)g=Math.max(0,Math.min(80,screen.height-window.innerHeight))}catch(e){}document.documentElement.style.setProperty("--gap",g+"px")}
+fixGap();window.addEventListener("resize",fixGap);window.addEventListener("orientationchange",()=>setTimeout(fixGap,300));
+/* entrada */
+{const it=$("#intro");if(S.cfg.negocio)$("#introName").textContent=S.cfg.negocio;
+  const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(()=>{it.classList.add("out");document.body.classList.remove("boot");document.body.classList.add("ready")},quick?50:1150);
+  setTimeout(()=>{it.remove();document.body.classList.remove("ready")},quick?400:1900)}
 (async()=>{
   try{
     const C=window.claude;if(!C||!C.use)return;
